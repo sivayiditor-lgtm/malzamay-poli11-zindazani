@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وێبسایتی تایبەتی — زیندەوەزانی پۆلی ١١ و پڕۆژەکان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* فۆنتی کوردی سۆرانی لەگەڵ جێگرەوەی Inter بۆ زاراوە ئینگلیزییەکان */
+    body {
+      font-family: 'Noto Naskh Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070d1f;
+      color: #f1f5f9;
+      scroll-behavior: smooth;
+    }
+
+    /* پاشبنەمای شینی شاهانە بە نەخشی زانستی و ڕووناکی نەرم */
+    .royal-bg {
+      background-color: #070d1f;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.14), transparent 45%);
+    }
+
+    /* کارتی شووشەیی و چوارچێوەی زێڕین/زمڕودی */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 25, 56, 0.86), rgba(9, 16, 38, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 18px 38px -10px rgba(16, 185, 129, 0.16);
+    }
+
+    /* دوگمەی زێڕینی تایبەت */
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #070d1f;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* دوگمەی زمڕودی */
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="royal-bg min-h-screen antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- هێدەر و باڕی گەڕانی سەرەوە -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#070d1f]/85 border-b border-amber-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center text-[#070d1f] font-bold shadow-md">
+          <!-- ئایکۆنی کتێب و گەڵای زانستی -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </span>
+        <div>
+          <span class="block text-sm sm:text-base font-bold text-amber-300 leading-tight">وێبسایتی تایبەتی</span>
+          <span class="block text-[11px] text-emerald-300/80">خوێندن • زیندەوەزانی • پڕۆژە</span>
+        </div>
+      </a>
+
+      <!-- لینکەکانی ناو وێبسایت -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#biology" class="hover:text-amber-300 transition-colors">پوختەی زیندەوەزانی</a>
+        <a href="#creative" class="hover:text-emerald-300 transition-colors">دیزاین و هێڵکاری</a>
+        <a href="#contact" class="hover:text-amber-300 transition-colors">پەیوەندی و تێبینی</a>
+      </nav>
+
+      <a href="#contact" class="btn-gold text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow">
+        ناردنی پەیام
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+
+    <!-- بەشی سەرەکی (Hero Section) -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            پۆلی یازدەیەمی زانستی • ئامادە بۆ خوێندن و پێداچوونەوە
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold text-white leading-snug">
+            بەخێربێیت بۆ <span class="text-amber-400">وێبسایتی تایبەتی</span> خوێندن و داهێنان
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            ئەم پەڕەیە بۆ کۆکردنەوەی پوختەی وانەکان، بەتایبەت <strong>زیندەوەزانی پۆلی ١١ی زانستی (بەندی ١ تا ٥)</strong>، هێڵکاری و بیرۆکە داهێنەرەکان، و تۆمارکردنی تێبینی و پەیوەندیی خێرا دروست کراوە. دەتوانیت بە ئاسانی لە Safari یان هەر وێبگەڕێک بیکەیتەوە و وەک ماڵپەڕی تایبەتی خۆت بەکاری بهێنیت.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#biology" class="btn-gold font-bold text-sm px-5 py-3 rounded-2xl inline-flex items-center gap-2 shadow-lg">
+              <span>سەیرکردنی پوختەی زیندەوەزانی</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#creative" class="bg-slate-900/80 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-sm px-5 py-3 rounded-2xl transition-colors">
+              هێڵکاری و پڕۆژەکان
+            </a>
+          </div>
+        </div>
+
+        <!-- کارتی دۆخی خوێندن لە لای چەپ/ڕاست -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="rounded-2xl bg-[#060b19]/90 border border-amber-400/25 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-semibold text-amber-300">پوختەی خێرای خوێندن</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">چالاک</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">بابەتی سەرەکی:</span>
+                <span class="text-white font-semibold">زیندەوەزانی پۆلی ١١</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">بەندەکانی ئامادەکراو:</span>
+                <span class="text-amber-300 font-semibold">بەندی ١ تا بەندی ٥</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">شێوازی بەکارهێنان:</span>
+                <span class="text-emerald-300 font-semibold">مۆبایل • ئایپاد • کۆمپیوتەر</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+              تێبینی: دەتوانیت لە <strong class="text-slate-200">Safari</strong> لە ڕێگەی <span dir="ltr" class="text-amber-300 font-medium">Share → Add to Home Screen</span> وەک ئەپ دایبنێیت.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بەشی پوختەی زیندەوەزانی پۆلی ١١ (بەندی ١ تا ٥) بە فلتەری کارا -->
+    <section id="biology" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-amber-400/20 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">پۆلی ١١ی زانستی</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">پوختەی بەندەکانی زیندەوەزانی</h2>
+        </div>
+
+        <!-- دوگمەکانی فلتەرکردنی بەندەکان -->
+        <div id="chapter-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-[#070d1f] transition-all">
+            هەموو بەندەکان (٥)
+          </button>
+          <button type="button" data-filter="unit1" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all">
+            یەکەی ١: خانە (١–٣)
+          </button>
+          <button type="button" data-filter="unit2" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition-all">
+            یەکەی ٢: پۆلێنزانی و ڤایرۆس (٤–٥)
+          </button>
+        </div>
+      </div>
+
+      <!-- تۆڕی کارتەکانی بەندەکان -->
+      <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- بەندی ١ -->
+        <article data-unit="unit1" class="chapter-card glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">بەندی ١</span>
+              <span class="text-xs text-slate-400">یەکەی ١: خانە</span>
+            </div>
+            <h3 class="text-lg font-bold text-amber-300">هاوسەنگی ناوەکی و گواستنەوە</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              گواستنەوەی ناچالاک (بڵاوبوونەوە، دەڵاندن/ئۆسمۆز، خەستی نزم و بەرز و یەکسان، ئاسانکارە بڵاوبوونەوە و جۆگە نایۆنییەکان) و گواستنەوەی چالاک (پاڵنەری سۆدیۆم–پۆتاسیۆم، نۆشین، هەڵلوشین و دەرهاویشتەی خانەیی).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between text-xs text-emerald-300">
+            <span>کلیلەوشە: Osmosis • Na⁺/K⁺ Pump</span>
+            <span>١-١ و ١-٢</span>
+          </div>
+        </article>
+
+        <!-- بەندی ٢ -->
+        <article data-unit="unit1" class="chapter-card glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">بەندی ٢</span>
+              <span class="text-xs text-slate-400">یەکەی ١: خانە</span>
+            </div>
+            <h3 class="text-lg font-bold text-amber-300">ڕۆشنە پێکهاتن</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              وەرگرتنی ڕۆشنە وزە لە سەوزەپلاست و سایلەکۆیدەکان، ڕۆڵی کلۆرۆفیل و شیکردنەوەی ئاو، بەرهەمهێنانی ATP و NADPH، و سووڕی کاڵڤن بۆ جێگیرکردنی کاربۆن و دروستکردنی گلوکۆز.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between text-xs text-emerald-300">
+            <span>کلیلەوشە: Thylakoid • Calvin Cycle</span>
+            <span>٢-١ و ٢-٢</span>
+          </div>
+        </article>
+
+        <!-- بەندی ٣ -->
+        <article data-unit="unit1" class="chapter-card glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">بەندی ٣</span>
+              <span class="text-xs text-slate-400">یەکەی ١: خانە</span>
+            </div>
+            <h3 class="text-lg font-bold text-amber-300">خانە هەناسە</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              شەکرە شیبوونەوە لە سایتۆسۆڵ، گەنینی ترشی لاکتیک و کحولی لە نەبوونی ئۆکسجیندا، و باهەناسە لە مایتۆکۆندریادا (سووڕی کریبس و زنجیرەی گواستنەوەی ئەلیکترۆن).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between text-xs text-emerald-300">
+            <span>کلیلەوشە: Glycolysis • Krebs • ETC</span>
+            <span>٣-١ و ٣-٢</span>
+          </div>
+        </article>
+
+        <!-- بەندی ٤ -->
+        <article data-unit="unit2" class="chapter-card glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">بەندی ٤</span>
+              <span class="text-xs text-slate-400">یەکەی ٢: پۆلێنزانی و وردبینەکان</span>
+            </div>
+            <h3 class="text-lg font-bold text-amber-300">پۆلێنزانی</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              مێژووی پۆلێنزانی لە ئەرستۆ و لینیۆسەوە، ناونانی دووانەیی و پلەکانی پۆلێنکردن، کڵادیستیکس و کڵادۆگرام، و سیستەمی سێ سەرووشانشین و شەش شانشینەکە.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between text-xs text-amber-300">
+            <span>کلیلەوشە: Binomial • Cladogram • Domains</span>
+            <span>٤-١ و ٤-٢</span>
+          </div>
+        </article>
+
+        <!-- بەندی ٥ -->
+        <article data-unit="unit2" class="chapter-card glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">بەندی ٥</span>
+              <span class="text-xs text-slate-400">یەکەی ٢: پۆلێنزانی و وردبینەکان</span>
+            </div>
+            <h3 class="text-lg font-bold text-amber-300">ڤایرۆس</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              پێکهاتەی ڤایرۆس (DNA یان RNA، کاپسید و بەرگۆک)، دوو هێندەبوون بە سووڕی شیکەرەوە و تێکەڵبوون، و نەخۆشییە ڤایرۆسییەکانی مرۆڤ و ڕۆڵی پێکوتە.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between text-xs text-amber-300">
+            <span>کلیلەوشە: Capsid • Lytic &amp; Lysogenic</span>
+            <span>٥-١ تا ٥-٣</span>
+          </div>
+        </article>
+
+        <!-- کارتی تێبینی خێرای تاقیکردنەوە -->
+        <article data-unit="unit1" class="chapter-card rounded-2xl p-6 bg-gradient-to-br from-emerald-950/70 to-[#0a132c] border border-emerald-400/35 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200">ڕێنمایی خوێندن</span>
+            <h3 class="text-lg font-bold text-white">چۆن بە خێرایی پێداچوونەوە بکەیت؟</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              سەرەتا کلیلەوشە ئینگلیزی و کوردییەکانی هەر کەرتێک بخوێنەوە، پاشان خشتەی بەراوردکاری نێوان کردارەکان (وەک گواستنەوەی چالاک و ناچالاک، یان شەکرە شیبوونەوە و باهەناسە) لێکبدەرەوە.
+            </p>
+          </div>
+          <a href="#contact" class="text-xs font-bold text-amber-300 hover:underline inline-flex items-center gap-1">
+            <span>تۆمارکردنی پرسیار یان تێبینی بۆ خۆت ←</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- بەشی کارە داهێنەرەکان، هێڵکاری و میدیا -->
+    <section id="creative" class="space-y-6">
+      <div class="border-b border-emerald-400/20 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">هێڵکاری و بیرۆکە</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">کارە داهێنەرەکان، سکیچ و میدیا</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- کارتی هێڵکاریی SVGی پەردەی خانە -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="rounded-xl bg-[#060b19] border border-slate-800 p-4 flex items-center justify-center h-44">
+            <svg viewBox="0 0 260 120" class="w-full h-full" role="img" aria-label="هێڵکاریی سادەی پەردەی خانە و گواستنەوە">
+              <line x1="10" y1="45" x2="250" y2="45" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="10" y1="75" x2="250" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+              <!-- گوێزەرەوە پڕۆتین -->
+              <rect x="112" y="36" width="36" height="48" rx="10" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="2" />
+              <!-- گەردی گواستراوە -->
+              <circle cx="130" cy="24" r="7" fill="#fbbf24" />
+              <path d="M130 33 L130 88" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)" />
+              <circle cx="130" cy="98" r="7" fill="#fbbf24" />
+              <!-- گەردەکانی بڵاوبوونەوە -->
+              <circle cx="50" cy="30" r="5" fill="#34d399" />
+              <circle cx="205" cy="92" r="5" fill="#60a5fa" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-emerald-300">هێڵکاریی گواستنەوە بەناو پەردەدا</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            نەخشەسازیی سادەی گواستنەوەی گەردەکان بەناو پەردەی خانە و گوێزەرەوە پڕۆتینەکان بۆ ڕوونکردنەوەی خێرای وانە.
+          </p>
+        </div>
+
+        <!-- کارتی سکیچ و دیزاینی دەستنووس -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="rounded-xl bg-[#060b19] border border-slate-800 p-4 flex flex-col justify-between h-44">
+            <div class="flex items-center justify-between text-[11px] text-amber-300 font-semibold">
+              <span>سکیچ و نەخشەی زەینی</span>
+              <span>پۆلی ١١</span>
+            </div>
+            <div class="space-y-2 my-auto">
+              <div class="h-2.5 w-3/4 rounded-full bg-amber-400/30"></div>
+              <div class="h-2.5 w-full rounded-full bg-emerald-400/25"></div>
+              <div class="h-2.5 w-5/6 rounded-full bg-blue-400/25"></div>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              کۆکردنەوەی بیرۆکە، نەخشەی چەمک و سکێچی خێرا پێش نووسینەوەی کۆتایی.
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-amber-300">دەفتەری سکیچ و بیرۆکەکان</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            شوێنی داڕشتنی یەکەمین بیرۆکەکان و هێڵکارییە دەستییەکان پێش ئەوەی ببنە پڕۆژە یان مەلزەمەی ڕێکخراو.
+          </p>
+        </div>
+
+        <!-- کارتی میدیا و بڵاوکردنەوەی وێب -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="rounded-xl bg-[#060b19] border border-slate-800 p-4 flex flex-col justify-between h-44">
+            <div class="flex items-center justify-between text-[11px] text-emerald-300 font-semibold">
+              <span>میدیا و هۆستینگ</span>
+              <span>HTML / Web</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 my-auto text-center text-[11px]">
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">پوختە</div>
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-amber-300">وێنە</div>
+              <div class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">لینک</div>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              ئامادە بۆ دانان لەسەر GitHub Pages، Netlify یان کردنەوە لە Safari.
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-emerald-300">میدیا و ئامادەکاریی بڵاوکردنەوە</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            ڕێکخستنی پەڕەکان بە شێوەیەک کە لەسەر شاشەی جیاواز بە ڕوونی و بێ تێکچوون دەرکەون.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- بەشی تێبینی تایبەت و پەیوەندی کارا -->
+    <section id="contact" class="glass-card rounded-3xl p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold text-amber-400">پەیوەندی و تێبینی</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">تێبینی بنووسە یان پەیام بنێرە</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            لەم بەشەدا دەتوانیت تێبینییەکی خێرا بۆ خۆت بنووسیت، پرسیارێکی خوێندن تۆمار بکەیت، یان پەیامێک ئامادە بکەیت و بە یەک کرتە کۆپی بکەیت.
+          </p>
+
+          <div class="rounded-2xl bg-[#060b19]/85 border border-emerald-400/25 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="text-emerald-300 font-bold">تایبەتمەندییەکانی ئەم فۆرمە:</div>
+            <ul class="text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>تۆمارکردنی خێرای پەیام یان تێبینی لە ناو پەڕەکەدا</li>
+              <li>کۆپیکردنی تێکست بە یەک کرتە بۆ ناو کلیپبۆرد</li>
+              <li>نیشاندانی دۆخی پەیام بە شێوەی ڕوون و بێ کێشە</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="note-form" class="space-y-4 bg-[#060b19]/75 border border-slate-800 rounded-2xl p-5 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold text-amber-300 mb-1.5">ناو یان سەردێڕ</label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  placeholder="بۆ نموونە: تێبینی بەندی یەکەم"
+                  class="w-full rounded-xl bg-slate-900/95 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-500"
+                />
+              </div>
+              <div>
+                <label for="sender-topic" class="block text-xs font-semibold text-emerald-300 mb-1.5">بابەت / پۆلێن</label>
+                <select
+                  id="sender-topic"
+                  class="w-full rounded-xl bg-slate-900/95 border border-slate-700 focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-sm text-white"
+                >
+                  <option value="زیندەوەزانی پۆلی ١١">زیندەوەزانی پۆلی ١١</option>
+                  <option value="تێبینی و پێداچوونەوە">تێبینی و پێداچوونەوە</option>
+                  <option value="پڕۆژە و دیزاین">پڕۆژە و دیزاین</option>
+                  <option value="پەیوەندیی گشتی">پەیوەندیی گشتی</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="note-message" class="block text-xs font-semibold text-slate-200 mb-1.5">دەقی پەیام یان تێبینی</label>
+              <textarea
+                id="note-message"
+                rows="4"
+                placeholder="تێبینی، پرسیار یان پەیامەکەت لێرە بنووسە..."
+                class="w-full rounded-xl bg-slate-900/95 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-500"
+              ></textarea>
+            </div>
+
+            <!-- باڕی پەیامی دۆخ (بێ بەکارهێنانی alert) -->
+            <div id="status-banner" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="btn-gold font-bold text-sm px-5 py-2.5 rounded-xl shadow">
+                تۆمارکردنی تێبینی
+              </button>
+              <button type="button" id="copy-note-btn" class="btn-emerald font-bold text-sm px-5 py-2.5 rounded-xl shadow">
+                کۆپیکردنی دەق
+              </button>
+              <button type="button" id="clear-note-btn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+                پاککردنەوە
+              </button>
+            </div>
+          </form>
+
+          <!-- لیستی تێبینیە تۆمارکراوەکانی ئەم دانیشتنە -->
+          <div id="saved-notes-box" class="mt-5 space-y-2.5 hidden">
+            <h3 class="text-xs font-bold text-amber-300">تێبینیە تۆمارکراوەکان:</h3>
+            <div id="saved-notes-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فووتر -->
+  <footer class="border-t border-slate-800/90 bg-[#050915]/90 py-6 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <span>وێبسایتی تایبەتی — کوردی (سۆرانی، RTL) • دیزاینی شینی شاهانە و زێڕین</span>
+      <span class="text-emerald-300/90">ئامادە بۆ کردنەوە لە Safari و بڵاوکردنەوە</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // فلتەرکردنی کارتەکانی بەندەکانی زیندەوەزانی
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const chapterCards = document.querySelectorAll('.chapter-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-amber-400', 'text-[#070d1f]', 'font-bold');
+            b.classList.add('bg-slate-900/90', 'text-slate-300', 'font-semibold', 'border', 'border-slate-700');
+          });
+
+          btn.classList.add('active', 'bg-amber-400', 'text-[#070d1f]', 'font-bold');
+          btn.classList.remove('bg-slate-900/90', 'text-slate-300', 'font-semibold', 'border', 'border-slate-700');
+
+          chapterCards.forEach((card) => {
+            const unit = card.getAttribute('data-unit');
+            if (selectedFilter === 'all' || unit === selectedFilter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // بەڕێوەبردنی فۆرمی تێبینی و کۆپیکردن
+      const form = document.getElementById('note-form');
+      const nameInput = document.getElementById('sender-name');
+      const topicInput = document.getElementById('sender-topic');
+      const messageInput = document.getElementById('note-message');
+      const statusBanner = document.getElementById('status-banner');
+      const copyBtn = document.getElementById('copy-note-btn');
+      const clearBtn = document.getElementById('clear-note-btn');
+      const savedNotesBox = document.getElementById('saved-notes-box');
+      const savedNotesList = document.getElementById('saved-notes-list');
+
+      function showStatus(text, type) {
+        statusBanner.textContent = text;
+        statusBanner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200', 'bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+        if (type === 'error') {
+          statusBanner.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+        } else {
+          statusBanner.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = nameInput.value.trim() || 'تێبینی بێ ناونیشان';
+        const topic = topicInput.value;
+        const body = messageInput.value.trim();
+
+        if (!body) {
+          showStatus('تکایە سەرەتا دەقی تێبینی یان پەیامەکەت بنووسە.', 'error');
+          return;
+        }
+
+        savedNotesBox.classList.remove('hidden');
+        const item = document.createElement('div');
+        item.className = 'rounded-xl bg-slate-900/90 border border-amber-400/20 p-3.5 text-xs sm:text-sm space-y-1';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between gap-2';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'font-bold text-amber-300';
+        titleEl.textContent = title;
+
+        const topicEl = document.createElement('span');
+        topicEl.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300';
+        topicEl.textContent = topic;
+
+        headerRow.appendChild(titleEl);
+        headerRow.appendChild(topicEl);
+
+        const bodyEl = document.createElement('p');
+        bodyEl.className = 'text-slate-200 leading-relaxed';
+        bodyEl.textContent = body;
+
+        item.appendChild(headerRow);
+        item.appendChild(bodyEl);
+        savedNotesList.prepend(item);
+
+        showStatus('تێبینیەکەت بە سەرکەوتوویی تۆمار کرا.', 'success');
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const title = nameInput.value.trim();
+        const topic = topicInput.value;
+        const body = messageInput.value.trim();
+        const fullText = [title ? `ناونیشان: ${title}` : '', `بابەت: ${topic}`, body].filter(Boolean).join('\n');
+
+        if (!fullText.trim()) {
+          showStatus('هیچ دەقێک نییە بۆ کۆپیکردن.', 'error');
+          return;
+        }
+
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = fullText;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'absolute';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+
+        try {
+          document.execCommand('copy');
+          showStatus('دەقەکە کۆپی کرا بۆ کلیپبۆرد.', 'success');
+        } catch (err) {
+          showStatus('نەتوانرا کۆپی بکرێت؛ دەتوانیت دەقەکە بە دەست دیاری بکەیت.', 'error');
+        } finally {
+          document.body.removeChild(tempTextarea);
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        nameInput.value = '';
+        messageInput.value = '';
+        statusBanner.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
